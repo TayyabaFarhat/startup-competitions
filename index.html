@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Competitions Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2L3 7v6l7 5 7-5V7L10 2z" fill="currentColor" opacity="0.15"/>
+            <path d="M10 2L3 7v6l7 5 7-5V7L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 7v6M7 8.5l3-1.5 3 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">Startup Competitions</span>
+      </div>
+
+      <div class="nav-center" id="navTabs">
+        <button class="nav-tab active" data-tab="all">All</button>
+        <button class="nav-tab" data-tab="National">🇵🇰 National</button>
+        <button class="nav-tab" data-tab="International">🌐 International</button>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-meta">
+          <span class="meta-dot" id="statusDot"></span>
+          <span class="meta-text" id="lastUpdated">Loading…</span>
+        </div>
+        <div class="count-chip" id="totalCount">—</div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        Auto-updated daily
+      </div>
+      <h1 class="hero-title">Find Your Next<br/><em>Big Opportunity</em></h1>
+      <p class="hero-subtitle">Curated startup competitions from Pakistan, Y Combinator, UN, Techstars, Devpost & more — refreshed every 24 hours automatically.</p>
+
+      <!-- Stats strip -->
+      <div class="hero-stats" id="heroStats">
+        <div class="hstat">
+          <strong id="hStatOpen">—</strong>
+          <span>Open Now</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <strong id="hStatSoon">—</strong>
+          <span>Closing Soon</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <strong id="hStatNew">—</strong>
+          <span>Added This Week</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <strong id="hStatTotal">—</strong>
+          <span>Total Listed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FILTERS ═══ -->
+  <div class="filters-wrap">
+    <div class="filters-inner">
+      <!-- Search -->
+      <div class="search-field">
+        <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Search competitions, organizers…" autocomplete="off" />
+        <kbd class="search-kbd">⌘K</kbd>
+      </div>
+
+      <div class="filter-group">
+        <!-- Category -->
+        <div class="select-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+          <select id="filterCategory">
+            <option value="">Category</option>
+            <option value="Tech">Tech</option>
+            <option value="Social Impact">Social Impact</option>
+            <option value="Fintech">Fintech</option>
+            <option value="Health">Health</option>
+            <option value="Education">Education</option>
+            <option value="Climate">Climate</option>
+            <option value="AI/ML">AI / ML</option>
+            <option value="General">General</option>
+          </select>
+          <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+
+        <!-- Status -->
+        <div class="select-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <select id="filterStatus">
+            <option value="">Status</option>
+            <option value="Open">Open</option>
+            <option value="Closing Soon">Closing Soon</option>
+            <option value="Closed">Closed</option>
+          </select>
+          <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+
+        <!-- Sort -->
+        <div class="select-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M11 18h2"/></svg>
+          <select id="sortBy">
+            <option value="deadline">Sort: Deadline</option>
+            <option value="prize">Sort: Prize</option>
+            <option value="name">Sort: Name</option>
+            <option value="newest">Sort: Newest</option>
+          </select>
+          <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+
+        <button class="reset-btn" id="resetBtn" onclick="resetFilters()" title="Clear all filters">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESULTS BAR ═══ -->
+  <div class="results-bar" id="resultsBar">
+    <div class="results-inner">
+      <span class="results-count" id="resultsCount">Loading…</span>
+      <div class="tab-pills" id="tabPills">
+        <button class="pill active" data-tab="all">All</button>
+        <button class="pill" data-tab="National">National</button>
+        <button class="pill" data-tab="International">International</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN GRID ═══ -->
+  <main class="main">
+    <!-- Skeleton loading -->
+    <div class="skeleton-grid" id="skeletonGrid">
+      <div class="skeleton-card"><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-body"></div><div class="sk-line sk-body short"></div><div class="sk-footer"></div></div>
+      <div class="skeleton-card"><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-body"></div><div class="sk-line sk-body short"></div><div class="sk-footer"></div></div>
+      <div class="skeleton-card"><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-body"></div><div class="sk-line sk-body short"></div><div class="sk-footer"></div></div>
+      <div class="skeleton-card"><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-body"></div><div class="sk-line sk-body short"></div><div class="sk-footer"></div></div>
+      <div class="skeleton-card"><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-body"></div><div class="sk-line sk-body short"></div><div class="sk-footer"></div></div>
+      <div class="skeleton-card"><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-body"></div><div class="sk-line sk-body short"></div><div class="sk-footer"></div></div>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="cards-grid" id="cardsGrid" style="display:none;"></div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6M11 8v6"/></svg>
+      </div>
+      <h3>No competitions found</h3>
+      <p>Try adjusting your search or filters to find what you're looking for.</p>
+      <button onclick="resetFilters()">Clear all filters</button>
+    </div>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-mark small">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 2L3 7v6l7 5 7-5V7L10 2z" fill="currentColor" opacity="0.2"/><path d="M10 2L3 7v6l7 5 7-5V7L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        Startup Competitions Dashboard
+      </div>
+      <p class="footer-note">Auto-updated via GitHub Actions · Data from public competition listings · <a href="https://github.com/TayyabaFarhat/startup-competitions" target="_blank">View Source</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
